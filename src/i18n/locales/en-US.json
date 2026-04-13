@@ -1,0 +1,19 @@
+{
+    "appTitle": "SophiPass",
+    "btnGenerate": "GENERATE PASSWORD",
+    "titleOptions": "Options (Click to expand)",
+    "lblLength": "Password Length",
+    "lblUppercase": "Uppercase Letters (A-Z)",
+    "lblLowercase": "Lowercase Letters (a-z)",
+    "lblNumbers": "Numbers (0-9)",
+    "lblSymbols": "Symbols (!@#$)",
+    "titleStrict": "Strict Rules",
+    "lblNoSeq": "Avoid sequences (e.g. 123, abc)",
+    "lblNoRep": "Avoid repetitions (e.g. aaa)",
+    "lblNoDict": "Avoid dictionary words",
+    "titleHistory": "History",
+    "btnClear": "Clear",
+    "msgCopied": "Password copied to clipboard!",
+    "errNoType": "Error: Select at least one character type.",
+    "errGenerate": "Error: Unable to generate with these rules. Try again."
+}

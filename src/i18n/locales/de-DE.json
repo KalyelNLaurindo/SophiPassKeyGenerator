@@ -1,0 +1,19 @@
+{
+    "appTitle": "SophiPass",
+    "btnGenerate": "GENERIEREN",
+    "titleOptions": "Optionen (Klicken zum Erweitern)",
+    "lblLength": "Länge",
+    "lblUppercase": "Großbuchstaben",
+    "lblLowercase": "Kleinbuchstaben",
+    "lblNumbers": "Zahlen",
+    "lblSymbols": "Symbole",
+    "titleStrict": "Strenge Regeln",
+    "lblNoSeq": "Sequenzen vermeiden",
+    "lblNoRep": "Wiederholungen vermeiden",
+    "lblNoDict": "Wörterbuchwörter vermeiden",
+    "titleHistory": "Verlauf",
+    "btnClear": "Löschen",
+    "msgCopied": "In die Zwischenablage kopiert!",
+    "errNoType": "Fehler: Mindestens ein Typ erforderlich.",
+    "errGenerate": "Fehler bei der Generierung."
+}

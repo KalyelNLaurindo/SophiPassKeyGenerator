@@ -1,0 +1,19 @@
+{
+    "appTitle": "SophiPass",
+    "btnGenerate": "GERAR SENHA",
+    "titleOptions": "Opções (Clique para expandir)",
+    "lblLength": "Comprimento da senha",
+    "lblUppercase": "Letras Maiúsculas (A-Z)",
+    "lblLowercase": "Letras Minúsculas (a-z)",
+    "lblNumbers": "Números (0-9)",
+    "lblSymbols": "Símbolos (!@#$)",
+    "titleStrict": "Regras Rigorosas",
+    "lblNoSeq": "Evitar sequências (ex: 123, abc)",
+    "lblNoRep": "Evitar repetições (ex: aaa)",
+    "lblNoDict": "Evitar palavras de dicionário",
+    "titleHistory": "Histórico",
+    "btnClear": "Limpar",
+    "msgCopied": "Senha copiada para a área de transferência!",
+    "errNoType": "Erro: Selecione pelo menos um tipo de caractere.",
+    "errGenerate": "Erro: Impossível gerar senha com essas restrições. Tente novamente."
+}

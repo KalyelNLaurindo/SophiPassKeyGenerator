@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SophiPass</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#6750A4">
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ledger&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./assets/styles/main.css">
+    <link rel="stylesheet" href="./assets/styles/components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Controls -->
+        <div class="top-bar">
+            <h2 data-i18n="appTitle">SophiPass</h2>
+            <div class="top-controls">
+                <div class="color-picker-container">
+                    <button class="color-palette-btn" aria-label="Escolher Cor">🎨</button>
+                    <div class="color-dropdown" id="colorDropdown">
+                        <button class="color-circle" style="background: #000000;" data-color="#000000" aria-label="Preto"></button>
+                        <button class="color-circle" style="background: #6750A4;" data-color="#6750A4" aria-label="Roxo"></button>
+                        <button class="color-circle" style="background: #006874;" data-color="#006874" aria-label="Azul Petróleo"></button>
+                        <button class="color-circle" style="background: #006A60;" data-color="#006A60" aria-label="Verde Escuro"></button>
+                        <button class="color-circle" style="background: #B3261E;" data-color="#B3261E" aria-label="Vermelho"></button>
+                        <button class="color-circle" style="background: #8C5000;" data-color="#8C5000" aria-label="Laranja Escuro"></button>
+                        <button class="color-circle" style="background: #0061A4;" data-color="#0061A4" aria-label="Azul"></button>
+                        <button class="color-circle" style="background: #476810;" data-color="#476810" aria-label="Verde Musgo"></button>
+                        <button class="color-circle" style="background: #984061;" data-color="#984061" aria-label="Rosa Escuro"></button>
+                        <button class="color-circle" style="background: #5B53A8;" data-color="#5B53A8" aria-label="Índigo"></button>
+                    </div>
+                </div>
+                <div class="lang-picker-container">
+                    <button class="lang-picker-btn" id="langSelectorBtn" aria-label="Idioma">
+                        <img src="https://flagcdn.com/w40/br.png" alt="pt" id="currentLangIcon">
+                    </button>
+                    <div class="lang-dropdown">
+                        <button class="lang-option" data-lang="pt" aria-label="Português (Brasil)"><img src="https://flagcdn.com/w40/br.png" alt="PT"></button>
+                        <button class="lang-option" data-lang="en" aria-label="English (US)"><img src="https://flagcdn.com/w40/us.png" alt="EN"></button>
+                        <button class="lang-option" data-lang="es" aria-label="Español"><img src="https://flagcdn.com/w40/es.png" alt="ES"></button>
+                        <button class="lang-option" data-lang="fr" aria-label="Français"><img src="https://flagcdn.com/w40/fr.png" alt="FR"></button>
+                        <button class="lang-option" data-lang="de" aria-label="Deutsch"><img src="https://flagcdn.com/w40/de.png" alt="DE"></button>
+                    </div>
+                </div>
+                <button class="btn-icon" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Card: Generator -->
+        <div class="card">
+            <div class="password-display-wrapper" aria-live="polite" aria-atomic="true">
+                <span class="password-display" id="passwordOutput">...</span>
+                <button class="btn-icon" id="btnCopy" aria-label="Copiar Senha" title="Copiar">
+                    <span class="material-symbols-outlined">content_copy</span>
+                </button>
+            </div>
+
+            <button class="btn-primary" id="btnGenerate">
+                <span class="material-symbols-outlined">autorenew</span>
+                <span data-i18n="btnGenerate">GERAR SENHA</span>
+            </button>
+
+            <!-- Options Form -->
+            <details class="options-wrapper">
+                <summary>
+                    <span class="material-symbols-outlined" style="vertical-align: middle;">expand_more</span>
+                    <span data-i18n="titleOptions">Opções (Clique para expandir)</span>
+                </summary>
+
+                <div class="options-content">
+                    <div class="options-group" style="margin-top: 0;">
+                        <div class="option-item">
+                            <label data-i18n="lblLength">Comprimento da senha</label>
+                            <input type="range" id="optLength" min="14" max="30" value="16">
+                            <span class="length-value" id="lengthDisplay">16</span>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblUppercase">Letras Maiúsculas (A-Z)</label>
+                            <label class="switch"><input type="checkbox" id="optUpper" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblLowercase">Letras Minúsculas (a-z)</label>
+                            <label class="switch"><input type="checkbox" id="optLower" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblNumbers">Números (0-9)</label>
+                            <label class="switch"><input type="checkbox" id="optNumbers" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblSymbols">Símbolos (!@#$...)</label>
+                            <label class="switch"><input type="checkbox" id="optSymbols" checked><span class="slider"></span></label>
+                        </div>
+
+                        <hr>
+                        <h4 style="color: var(--md-sys-color-error);" data-i18n="titleStrict">Regras Rigorosas</h4>
+
+                        <div class="option-item">
+                            <label data-i18n="lblNoSeq">Evitar sequências (ex: 123, abc)</label>
+                            <label class="switch"><input type="checkbox" id="optNoSeq" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblNoRep">Evitar repetições (ex: aaa, 111)</label>
+                            <label class="switch"><input type="checkbox" id="optNoRep" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="option-item">
+                            <label data-i18n="lblNoDict">Evitar palavras de dicionário</label>
+                            <label class="switch"><input type="checkbox" id="optNoDict" checked><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Secondary Card: History -->
+        <div class="card">
+            <div class="history-header">
+                <h3 data-i18n="titleHistory">Histórico</h3>
+                <button class="btn-secondary" id="btnClearHistory">
+                    <span class="material-symbols-outlined">delete</span>
+                    <span data-i18n="btnClear">Limpar</span>
+                </button>
+            </div>
+            <ul class="history-list" id="historyList"></ul>
+        </div>
+
+        <footer style="text-align: center; color: var(--md-sys-color-outline); margin-top: 10px; font-size: 0.9rem;">
+            Feito com carinho por Kalyel N Laurindo ❣️
+        </footer>
+    </div>
+
+    <!-- Snackbar / Toast -->
+    <div id="snackbar">Feedback message</div>
+
+    <!-- Application Module Entry Point -->
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

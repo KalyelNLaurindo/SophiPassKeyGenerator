@@ -1,4 +1,3 @@
-```markdown
 # SophiPass - Key Generator
 
 > Cryptographic integrity built with Modern Software Engineering
@@ -233,4 +232,3 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ---
 
 **Built with ❤️ by Developer Kalyel N Laurindo**
-```
